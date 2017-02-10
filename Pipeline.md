@@ -14,7 +14,12 @@ This server is running Jenkins on port 8080 for the Revature Automation Framewor
 
 This server is running Jenkins on port 8080 for the Revature Universal Login. There are three jobs:
 
-1. revature-universal-login: pulls from staging, builds the project, sends it to SonarQube, triggers a build on EC2-2, deploys to Tomcat on EC2-4 with conxt path "rul", and sends a notification through Slack
+## 1. revature-universal-login
+
+pulls from staging, builds the project, sends it to SonarQube, triggers a build on EC2-2, deploys to Tomcat on EC2-4 with conxt path "rul", and sends a notification through Slack
 
 An important flaw to note here is that the build does not wait for the other Jenkins job to complete, and does not fail if the remote build fails. To change this, navigate to Configure > Post Steps > Configure a remote parameterized job > Job Info and uncheck "Do not fail if remote fails". However, it will not be running on the most recent build unless the new .war is deployed to Tomcat first. Because of the sections these two actions are available in, it may require moving the remote trigger to another job. Right now, we are depending on the Tomcat deployment to happen before EC2-2 is done building the automation framework and begins testing.
+
+## 2. deploy-master-2
+
 
