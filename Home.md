@@ -6,5 +6,7 @@ Welcome to the Revature-Universal-Login wiki!
 
 [Installation Guide](Installation Guide)
 
+[Pipeline](Pipeline)
+
 [User Roles](User Roles)
 
