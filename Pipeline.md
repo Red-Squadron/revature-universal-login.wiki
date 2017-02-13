@@ -8,7 +8,7 @@ Our entire pipeline is on three AWS EC2s running Ubuntu, and they depend on one 
 
 # EC2-2
 
-This server is running Jenkins on port 8080 for the Revature Automation Framework.
+This server is running Jenkins on port 8080 for the Revature Automation Framework. Triggers deploy-master-2 on success.
 
 Admin Username: matt
 
@@ -29,6 +29,12 @@ pulls from staging, builds the project, sends it to SonarQube, triggers a build 
 An important flaw to note here is that the build does not wait for the other Jenkins job to complete, and does not fail if the remote build fails. To change this, navigate to Configure > Post Steps > Configure a remote parameterized job > Job Info and uncheck "Do not fail if remote fails". However, it will not be running on the most recent build unless the new .war is deployed to Tomcat first. Because of the sections these two actions are available in, it may require moving the remote trigger to another job. Right now, we are depending on the Tomcat deployment to happen before EC2-2 is done building the automation framework and begins testing.
 
 ### 2. deploy-master-2
+
+Pulls from staging and builds, pushes to master if successful. Triggers rul-master if stable. Could use some re-working to prevent repeated builds of same code.
+
+### 3. rul-master
+
+Pulls from master, builds, and deploys to Tomcat.
 
 # EC2-4
 
