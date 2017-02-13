@@ -10,9 +10,17 @@ Our entire pipeline is on three AWS EC2s running Ubuntu, and they depend on one 
 
 This server is running Jenkins on port 8080 for the Revature Automation Framework.
 
+Admin Username: matt
+
+Admin Password: revature1
+
 # EC2-3
 
 This server is running Jenkins on port 8080 for the Revature Universal Login. There are three jobs:
+
+Admin Username: combat
+
+Admin Password: wombat
 
 ### 1. revature-universal-login
 
@@ -22,4 +30,24 @@ An important flaw to note here is that the build does not wait for the other Jen
 
 ### 2. deploy-master-2
 
+# EC2-4
 
+### SonarQube
+
+Port: 8081
+
+Admin Username: admin
+
+Admin Password: admin
+
+### Tomcat
+
+Internal Port: 8080
+
+External Port: 80
+
+
+If you want an admin account, make one in /opt/tomcat/conf/tomcat-users.xml and give it the manager-gui role. The ports were mapped using the following commands as root:
+
+> iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
+> iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080
